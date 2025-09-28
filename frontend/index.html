@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VJP - Give Money Save Money | Peer-to-Peer Lending Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>VJP</h2>
+                <span>Give Money Save Money</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <div class="nav-links" id="navLinks">
+                    <a href="#" onclick="showSection('landing')" class="nav-link">Home</a>
+                    <a href="#" onclick="showLoginModal()" class="nav-link" id="loginLink">Login</a>
+                    <a href="#" onclick="showSection('about')" class="nav-link">About</a>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span class="user-name" id="userName"></span>
+                    <div class="user-role" id="userRole"></div>
+                    <button class="btn btn-outline btn-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Section -->
+    <section id="landing" class="section active">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Peer-to-Peer Lending Platform</h1>
+                    <p>Connect borrowers with lenders directly. Get loans at competitive rates or invest and earn better returns.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="showLoginModal()">Get Started</button>
+                        <button class="btn btn-outline btn-lg" onclick="showSection('about')">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="container">
+                <h2>Platform Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+                        <div class="stat-number">₹12.5L+</div>
+                        <div class="stat-label">Total Loans</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-number">1,850+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-number">12.8%</div>
+                        <div class="stat-label">Avg Interest Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="stat-number">94.5%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about-content">
+                <h2>About VJP Platform</h2>
+                <p>Our peer-to-peer lending platform connects borrowers directly with individual lenders, creating a more efficient and transparent lending ecosystem.</p>
+                
+                <div class="team-section">
+                    <h3>Our Team</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <h4>VALLAVAN.A</h4>
+                            <p>Developer</p>
+                        </div>
+                        <div class="team-member">
+                            <h4>JEGADEESHWAR.M</h4>
+                            <p>Developer</p>
+                        </div>
+                        <div class="team-member">
+                            <h4>PAZHANIPONMANNIKAVEL.M</h4>
+                            <p>Developer</p>
+                        </div>
+                        <div class="team-member">
+                            <h4>VISHWA.S</h4>
+                            <p>Developer</p>
+                        </div>
+                    </div>
+                    <div class="project-head">
+                        <h4>Project Head: Prof. P. Rajamani B.E., M.Sc (IT), M.Phil.</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Sections -->
+    <section id="adminDashboard" class="section dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <p>Platform Overview and Management</p>
+            </div>
+            
+            <div class="dashboard-stats">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-number" id="adminTotalUsers">1,850</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        <div class="stat-number" id="adminActiveBorrowers">420</div>
+                        <div class="stat-label">Active Borrowers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
+                        <div class="stat-number" id="adminActiveLenders">680</div>
+                        <div class="stat-label">Active Lenders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="stat-number" id="adminKycRate">78.2%</div>
+                        <div class="stat-label">KYC Completion</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Recent User Activities</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="adminUsersList" class="users-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="borrowerDashboard" class="section dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Borrower Dashboard</h2>
+                <div class="user-info">
+                    <div class="credit-score">
+                        <span>Credit Score: </span>
+                        <span id="borrowerCreditScore" class="score-value">720</span>
+                    </div>
+                    <div class="kyc-status" id="borrowerKycStatus">
+                        <span class="status status--success">KYC Verified</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-actions">
+                <button class="btn btn-primary" onclick="showLoanApplication()">
+                    <i class="fas fa-plus"></i> Apply for Loan
+                </button>
+                <button class="btn btn-outline" onclick="showEMICalculator()">
+                    <i class="fas fa-calculator"></i> EMI Calculator
+                </button>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="card">
+                    <div class="card__header">
+                        <h3>My Loan Applications</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="borrowerLoans" class="loans-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lenderDashboard" class="section dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Lender Dashboard</h2>
+                <div class="portfolio-summary">
+                    <div class="portfolio-stat">
+                        <span>Total Invested</span>
+                        <span id="lenderTotalInvested" class="amount">₹40,000</span>
+                    </div>
+                    <div class="portfolio-stat">
+                        <span>Monthly Returns</span>
+                        <span id="lenderMonthlyReturns" class="amount">₹1,830</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Investment Opportunities</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="lenderOpportunities" class="opportunities-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>My Investments</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="lenderInvestments" class="investments-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KYC Section -->
+    <section id="kycSection" class="section">
+        <div class="container">
+            <div class="kyc-container">
+                <div class="kyc-header">
+                    <h2>KYC Verification</h2>
+                    <p>Complete your KYC to access all platform features</p>
+                </div>
+
+                <div class="kyc-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Personal Info</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">PAN Verification</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">OTP Verification</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Complete</div>
+                    </div>
+                </div>
+
+                <div class="kyc-content">
+                    <!-- Step 1: Personal Information -->
+                    <div id="kycStep1" class="kyc-step active">
+                        <h3>Personal Information</h3>
+                        <form id="kycPersonalForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="kycFullName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="kycPhone" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Date of Birth *</label>
+                                    <input type="date" class="form-control" id="kycDob" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Gender *</label>
+                                    <select class="form-control" id="kycGender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="nextKYCStep(2)">Next Step</button>
+                        </form>
+                    </div>
+
+                    <!-- Step 2: PAN Verification -->
+                    <div id="kycStep2" class="kyc-step">
+                        <h3>PAN Card Verification</h3>
+                        <form id="kycPanForm">
+                            <div class="form-group">
+                                <label class="form-label">PAN Number *</label>
+                                <input type="text" class="form-control" id="kycPanNumber" placeholder="ABCDE1234F" maxlength="10" required>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="verifyPAN()">Verify PAN</button>
+                        </form>
+                        <div id="panVerificationResult" class="verification-result" style="display: none;"></div>
+                    </div>
+
+                    <!-- Step 3: OTP Verification -->
+                    <div id="kycStep3" class="kyc-step">
+                        <h3>OTP Verification</h3>
+                        <p>Enter the OTP sent to your registered mobile number</p>
+                        <form id="kycOtpForm">
+                            <div class="form-group">
+                                <label class="form-label">OTP *</label>
+                                <input type="text" class="form-control" id="kycOtp" placeholder="123456" maxlength="6" required>
+                            </div>
+                            <div class="otp-actions">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="sendOTP()">Send OTP</button>
+                                <button type="button" class="btn btn-primary" onclick="verifyOTP()">Verify OTP</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 4: Complete -->
+                    <div id="kycStep4" class="kyc-step">
+                        <div class="kyc-success">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>KYC Verification Complete!</h3>
+                            <p>Your account has been verified successfully. You can now access all platform features.</p>
+                            <button class="btn btn-primary" onclick="completedKYC()">Go to Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to VJP Platform</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Username/Email</label>
+                        <input type="text" class="form-control" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Login as</label>
+                        <select class="form-control" id="loginRole" required>
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin</option>
+                            <option value="borrower">Borrower</option>
+                            <option value="lender">Lender</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Login</button>
+                </form>
+                <div class="modal-footer">
+                    <p>Don't have an account? <a href="#" onclick="showRegisterModal()">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register for VJP Platform</h3>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="registerEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="registerUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="registerPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Register as</label>
+                        <select class="form-control" id="registerRole" required>
+                            <option value="">Select Role</option>
+                            <option value="borrower">Borrower</option>
+                            <option value="lender">Lender</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Register</button>
+                </form>
+                <div class="modal-footer">
+                    <p>Already have an account? <a href="#" onclick="showLoginModal()">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loan Application Modal -->
+    <div id="loanApplicationModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Apply for Loan</h3>
+                <button class="modal-close" onclick="closeModal('loanApplicationModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loanApplicationForm">
+                    <div class="form-group">
+                        <label class="form-label">Loan Category</label>
+                        <select class="form-control" id="loanCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="1">Personal Loan</option>
+                            <option value="2">Business Loan</option>
+                            <option value="3">Education Loan</option>
+                            <option value="4">Medical Emergency</option>
+                            <option value="5">Home Improvement</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Loan Amount (₹)</label>
+                            <input type="number" class="form-control" id="loanAmount" min="5000" max="500000" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tenure (Months)</label>
+                            <select class="form-control" id="loanTenure" required>
+                                <option value="">Select Tenure</option>
+                                <option value="6">6 Months</option>
+                                <option value="12">12 Months</option>
+                                <option value="18">18 Months</option>
+                                <option value="24">24 Months</option>
+                                <option value="30">30 Months</option>
+                                <option value="36">36 Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Purpose</label>
+                        <textarea class="form-control" id="loanPurpose" rows="3" placeholder="Describe the purpose of loan..." required></textarea>
+                    </div>
+                    <div class="loan-details" id="loanDetails" style="display: none;">
+                        <h4>Loan Details</h4>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span>Interest Rate:</span>
+                                <span id="calculatedRate">12.0%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Monthly EMI:</span>
+                                <span id="calculatedEMI">₹0</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Total Amount:</span>
+                                <span id="calculatedTotal">₹0</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Risk Grade:</span>
+                                <span id="calculatedRisk">B+</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMI Calculator Modal -->
+    <div id="emiCalculatorModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>EMI Calculator</h3>
+                <button class="modal-close" onclick="closeModal('emiCalculatorModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="calculator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Loan Amount (₹)</label>
+                            <input type="number" class="form-control" id="emiAmount" min="5000" max="500000" oninput="calculateEMI()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Interest Rate (%)</label>
+                            <input type="number" class="form-control" id="emiRate" min="8" max="20" step="0.1" oninput="calculateEMI()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tenure (Months)</label>
+                        <input type="number" class="form-control" id="emiTenure" min="6" max="36" oninput="calculateEMI()">
+                    </div>
+                    <div class="emi-result" id="emiResult">
+                        <h4>Calculation Result</h4>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <span>Monthly EMI:</span>
+                                <span id="emiMonthly">₹0</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Total Interest:</span>
+                                <span id="emiInterest">₹0</span>
+                            </div>
+                            <div class="result-item">
+                                <span>Total Payment:</span>
+                                <span id="emiTotal">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div id="investmentModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Invest in Loan</h3>
+                <button class="modal-close" onclick="closeModal('investmentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="investmentDetails"></div>
+                <form id="investmentForm">
+                    <div class="form-group">
+                        <label class="form-label">Investment Amount (₹)</label>
+                        <input type="number" class="form-control" id="investmentAmount" min="1000" required>
+                    </div>
+                    <div class="investment-summary">
+                        <div class="summary-item">
+                            <span>Expected Monthly Return:</span>
+                            <span id="expectedReturn">₹0</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Confirm Investment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-icon" id="toastIcon"></div>
+            <div class="toast-message" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
